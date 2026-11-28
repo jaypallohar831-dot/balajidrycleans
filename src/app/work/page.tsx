@@ -6,20 +6,13 @@ import {
   Sparkles,
   MessageCircle,
   CalendarCheck,
-  CheckCircle2,
   ArrowRight,
   ShieldCheck,
-  Clock,
-  Layers,
-  ChevronRight,
   Droplet,
-  ExternalLink,
-  Flame,
-  Shirt,
   X,
   Maximize2,
 } from "lucide-react";
-import { siteConfig, getWhatsAppLink } from "@/config/site";
+import { getWhatsAppLink } from "@/config/site";
 import { Footer } from "@/components/Footer";
 
 interface WorkItem {

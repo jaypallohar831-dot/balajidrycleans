@@ -6,7 +6,6 @@ import {
   Search,
   Sparkles,
   PackageCheck,
-  Check,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 

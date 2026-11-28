@@ -22,6 +22,7 @@ export function Navbar() {
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const currentActiveSection = pathname === "/work" ? "work" : activeSection;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
@@ -39,7 +40,6 @@ export function Navbar() {
   // Section observer to highlight active link
   useEffect(() => {
     if (pathname === "/work") {
-      setActiveSection("work");
       return;
     }
 
@@ -151,7 +151,7 @@ export function Navbar() {
         {/* Desktop Links in Center */}
         <div className="hidden md:flex items-center gap-1 lg:gap-2">
           {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.href.replace("#", "");
+            const isActive = currentActiveSection === item.href.replace("#", "");
             return (
               <a
                 key={item.href}
@@ -219,7 +219,7 @@ export function Navbar() {
             className="pointer-events-auto md:hidden w-full max-w-[1100px] mt-2 p-4 bg-white/95 backdrop-blur-xl rounded-3xl border border-slate-200/80 shadow-card flex flex-col gap-1"
           >
             {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.href.replace("#", "");
+              const isActive = currentActiveSection === item.href.replace("#", "");
               return (
                 <a
                   key={item.href}

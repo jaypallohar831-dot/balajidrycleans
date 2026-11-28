@@ -14,7 +14,7 @@ function isAdminEmail(email?: string | null): boolean {
   return allowed.includes(email.trim().toLowerCase());
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Allow login page and auth endpoints
