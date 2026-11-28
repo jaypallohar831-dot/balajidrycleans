@@ -8,6 +8,8 @@ export const siteConfig = {
   // Contact
   whatsapp: "918005817455",
   instagram: "balajidryclean",
+  justdial:
+    "https://www.justdial.com/Bhilwara/Balaji-Dry-Cleans-Panni-Ki-Tanki-Rd-Rk-Colony/999PXX1482-1482-220117182013-U6V4_BZDET",
 
   // Developer / Agency
   developer: {
@@ -17,11 +19,11 @@ export const siteConfig = {
 
   // Address & Location
   address: {
-    line1: "RK Colony",
+    line1: "Opposite Balaji Mandir, Panni Ki Tanki Road, RK Colony",
     line2: "Bhilwara, Rajasthan",
     pincode: "311001",
-    full: "RK Colony, Bhilwara, Rajasthan 311001",
-    landmark: "Near Main Road, RK Colony",
+    full: "Opposite Balaji Mandir, Panni Ki Tanki Road, RK Colony, Bhilwara, Rajasthan 311001",
+    landmark: "Opposite Balaji Mandir, Panni Ki Tanki Road",
     coordinates: {
       lat: 25.3601006,
       lng: 74.6346617,

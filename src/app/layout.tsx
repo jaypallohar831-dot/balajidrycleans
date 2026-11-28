@@ -49,11 +49,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png" },
       { url: "/logo.png", type: "image/png" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
     ],
-    apple: [{ url: "/logo.png" }],
+    apple: [{ url: "/apple-touch-icon.png" }],
   },
   openGraph: {
     title: "Balaji Dry Cleaners — Premium Dry Cleaning in Bhilwara",
@@ -94,7 +94,7 @@ export const metadata: Metadata = {
     canonical: baseUrl,
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "google23330603835b00c2",
+    google: "google23330603835b00c2",
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
   },
   other: {
@@ -113,7 +113,9 @@ const structuredDataSchema = {
       "@type": "DryCleaningOrLaundry",
       "@id": `${baseUrl}/#localbusiness`,
       name: siteConfig.name,
+      legalName: "Balaji Dry Cleans",
       alternateName: [
+        "Balaji Dry Cleans",
         "Balaji Drycleaners Bhilwara",
         "Balaji Laundry Bhilwara",
         "Balaji Dry Cleaning RK Colony",
@@ -123,9 +125,11 @@ const structuredDataSchema = {
       logo: `${baseUrl}/logo.png`,
       telephone: `+${siteConfig.whatsapp}`,
       url: baseUrl,
+      mainEntityOfPage: baseUrl,
       sameAs: [
         `https://www.instagram.com/${siteConfig.instagram}/`,
         siteConfig.address.mapsUrl,
+        siteConfig.justdial,
       ],
       address: {
         "@type": "PostalAddress",
@@ -185,7 +189,8 @@ const structuredDataSchema = {
       "@type": "WebSite",
       "@id": `${baseUrl}/#website`,
       url: baseUrl,
-      name: siteConfig.name,
+      name: "Balaji Dry Cleaners — Official Website",
+      alternateName: "Balaji Dry Cleans Official Website",
       inLanguage: "en-IN",
       publisher: {
         "@id": `${baseUrl}/#localbusiness`,
