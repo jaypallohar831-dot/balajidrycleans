@@ -119,7 +119,7 @@ export function Navbar() {
 
   return (
     <motion.header
-      initial={prefersReducedMotion ? false : { y: -50, opacity: 0 }}
+      initial={false}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className="fixed top-4 inset-x-0 z-50 flex flex-col items-center px-3 sm:px-6 pointer-events-none"

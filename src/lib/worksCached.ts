@@ -11,7 +11,7 @@ import { getPublicWorks, type WorkItem } from "@/lib/worksStore";
 
 export async function getCachedPublicWorks(): Promise<WorkItem[]> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("hours");
   cacheTag("works");
   return getPublicWorks();
 }

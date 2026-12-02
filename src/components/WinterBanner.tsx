@@ -114,47 +114,23 @@ export function WinterBanner() {
         {/* Content */}
         <div className="relative z-20 max-w-3xl">
           {/* Eyebrow with Snowflake icon */}
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#A5D8FB] bg-white/10 rounded-full border border-white/15 backdrop-blur-md mb-2.5 sm:mb-4"
-          >
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#A5D8FB] bg-white/10 rounded-full border border-white/15 backdrop-blur-md mb-2.5 sm:mb-4">
             <Snowflake className="w-3.5 h-3.5 text-[#6EC0F8] animate-spin-slow" />
             <span>Winter Special Care</span>
-          </motion.div>
+          </div>
 
           {/* Heading */}
-          <motion.h2
-            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="text-xl sm:text-3.5xl lg:text-4.5xl font-extrabold tracking-tight leading-snug text-white"
-          >
+          <h2 className="text-xl sm:text-3.5xl lg:text-4.5xl font-extrabold tracking-tight leading-snug text-white">
             Winter is here — time to refresh your woolens & blankets
-          </motion.h2>
+          </h2>
 
           {/* Subtext */}
-          <motion.p
-            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: 0.16 }}
-            className="mt-2 sm:mt-3 text-slate-300 text-xs sm:text-base leading-relaxed max-w-2xl"
-          >
+          <p className="mt-2 sm:mt-3 text-slate-300 text-xs sm:text-base leading-relaxed max-w-2xl">
             Give your heavy blankets, quilts, and winter wardrobe a hygienic deep dry clean. 100% shrinkage protection, odor-free freshness, and complete dust-mite elimination.
-          </motion.p>
+          </p>
 
           {/* Item Chips */}
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: 0.24 }}
-            className="mt-4 sm:mt-6 flex flex-wrap gap-1.5 sm:gap-2.5 items-center"
-          >
+          <div className="mt-4 sm:mt-6 flex flex-wrap gap-1.5 sm:gap-2.5 items-center">
             {WINTER_ITEMS.map((item, idx) => (
               <span
                 key={idx}
@@ -163,16 +139,10 @@ export function WinterBanner() {
                 {item}
               </span>
             ))}
-          </motion.div>
+          </div>
 
           {/* CTA Sky-blue Pill Button */}
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: 0.32 }}
-            className="mt-5 sm:mt-8"
-          >
+          <div className="mt-5 sm:mt-8">
             <a
               href={whatsappUrl}
               target="_blank"
@@ -184,7 +154,7 @@ export function WinterBanner() {
               <span>Book Winter Cleaning</span>
               <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
             </a>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

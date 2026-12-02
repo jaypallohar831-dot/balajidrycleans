@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { AdminShell } from "@/components/AdminShell";
 
 export const metadata: Metadata = {
-  title: "Admin Portal | Balaji Dry Cleaners",
+  title: {
+    absolute: "Admin Portal | Balaji Dry Cleaners",
+  },
   description: "Private store administration portal for Balaji Dry Cleaners Bhilwara.",
   robots: {
     index: false,

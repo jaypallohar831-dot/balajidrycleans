@@ -23,7 +23,9 @@ import { Footer } from "@/components/Footer";
 const baseUrl = siteConfig.url.replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Dry Cleaning & Laundry Services in Bhilwara",
+  title: {
+    absolute: "Dry Cleaning & Laundry Services in Bhilwara | Balaji Dry Cleaners",
+  },
   description:
     "Explore complete fabric care & dry cleaning services at Balaji Dry Cleaners, RK Colony, Bhilwara: bridal lehengas, silk sarees, suits, winter wear, blankets, curtains, and doorstep pickup.",
   alternates: {

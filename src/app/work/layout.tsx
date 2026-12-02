@@ -4,7 +4,9 @@ import { siteConfig } from "@/config/site";
 const baseUrl = siteConfig.url.replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Our Work · Before & After Dry Cleaning Results",
+  title: {
+    absolute: "Our Work · Before & After Dry Cleaning Results | Balaji Dry Cleaners Bhilwara",
+  },
   description:
     "Explore actual Before & After dry cleaning results from Balaji Dry Cleaners Bhilwara: bridal lehengas, designer kurtas, organza sarees, formal shirts, and sofa deep cleaning.",
   alternates: {
