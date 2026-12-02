@@ -6,11 +6,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X, MessageCircle } from "lucide-react";
 import { siteConfig, getWhatsAppLink } from "@/config/site";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 const NAV_ITEMS = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
+  { label: "Services", href: "/services" },
   { label: "Our Work", href: "/work" },
   { label: "Process", href: "#process" },
   { label: "FAQ", href: "#faq" },
@@ -22,7 +23,12 @@ export function Navbar() {
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const currentActiveSection = pathname === "/work" ? "work" : activeSection;
+  const currentActiveSection =
+    pathname === "/work"
+      ? "work"
+      : pathname === "/services"
+      ? "services"
+      : activeSection;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
@@ -39,7 +45,7 @@ export function Navbar() {
 
   // Section observer to highlight active link
   useEffect(() => {
-    if (pathname === "/work") {
+    if (pathname === "/work" || pathname === "/services") {
       return;
     }
 
@@ -79,9 +85,9 @@ export function Navbar() {
     e.preventDefault();
     setMobileMenuOpen(false);
 
-    if (href === "/work") {
-      router.push("/work");
-      setActiveSection("work");
+    if (href === "/work" || href === "/services") {
+      router.push(href);
+      setActiveSection(href.replace("/", ""));
       return;
     }
 
@@ -151,7 +157,7 @@ export function Navbar() {
         {/* Desktop Links in Center */}
         <div className="hidden md:flex items-center gap-1 lg:gap-2">
           {NAV_ITEMS.map((item) => {
-            const isActive = currentActiveSection === item.href.replace("#", "");
+            const isActive = currentActiveSection === item.href.replace(/^[/#]/, "");
             return (
               <a
                 key={item.href}
@@ -185,6 +191,7 @@ export function Navbar() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick("navbar_desktop")}
             className="hidden md:inline-flex items-center gap-2 px-4 sm:px-5 py-2 min-h-[44px] text-xs sm:text-sm font-semibold text-white bg-[#0B2540] hover:bg-[#163A5C] active:scale-95 rounded-full transition-all duration-200 shadow-sm hover:shadow"
           >
             <MessageCircle className="w-3.5 h-3.5 fill-white/20 stroke-[2]" />
@@ -219,7 +226,7 @@ export function Navbar() {
             className="pointer-events-auto md:hidden w-full max-w-[1100px] mt-2 p-4 bg-white/95 backdrop-blur-xl rounded-3xl border border-slate-200/80 shadow-card flex flex-col gap-1"
           >
             {NAV_ITEMS.map((item) => {
-              const isActive = currentActiveSection === item.href.replace("#", "");
+              const isActive = currentActiveSection === item.href.replace(/^[/#]/, "");
               return (
                 <a
                   key={item.href}
@@ -244,7 +251,10 @@ export function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  trackWhatsAppClick("navbar_mobile");
+                }}
                 className="w-full flex items-center justify-center gap-2 min-h-[48px] py-3.5 px-5 text-sm font-semibold text-white bg-[#0B2540] hover:bg-[#163A5C] active:scale-98 rounded-full transition-all duration-200 shadow-sm"
               >
                 <MessageCircle className="w-4 h-4 fill-white/20 stroke-[2]" />

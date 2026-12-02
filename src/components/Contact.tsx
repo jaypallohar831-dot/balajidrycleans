@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { siteConfig, getWhatsAppLink } from "@/config/site";
 import { Turnstile, type TurnstileRef } from "@/components/Turnstile";
+import { trackLeadGenerated, trackWhatsAppClick } from "@/lib/analytics";
 
 function InstagramIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
@@ -125,6 +126,7 @@ export function Contact() {
         return;
       }
 
+      trackLeadGenerated("inquiry_form");
       setIsSuccess(true);
       setName("");
       setPhone("");
@@ -183,36 +185,18 @@ export function Contact() {
       <div className="container-site">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1278BF] bg-[#EBF6FE] rounded-full border border-[#D2ECFD] mb-3.5 shadow-xs"
-          >
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0E5E99] bg-[#EBF6FE] rounded-full border border-[#D2ECFD] mb-3.5 shadow-xs">
             <MapPin className="w-3.5 h-3.5 text-[#38A8F5]" />
             <span>Contact Us</span>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0B2540] tracking-tight leading-tight"
-          >
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0B2540] tracking-tight leading-tight">
             Visit Our Store or Get in Touch
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: 0.16 }}
-            className="mt-2.5 sm:mt-3.5 text-slate-600 text-sm sm:text-lg max-w-xl mx-auto leading-relaxed"
-          >
+          <p className="mt-2.5 sm:mt-3.5 text-slate-600 text-sm sm:text-lg max-w-xl mx-auto leading-relaxed">
             Conveniently located in RK Colony, Bhilwara. We are always ready to assist you.
-          </motion.p>
+          </p>
         </div>
 
         {/* 3 Info Blocks Grid */}
@@ -238,7 +222,7 @@ export function Contact() {
                     <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#EBF6FE] group-hover:bg-[#38A8F5] text-[#38A8F5] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-xs group-hover:scale-105">
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2] transition-colors" />
                     </div>
-                    <span className="text-[10px] sm:text-[11px] font-semibold text-[#1278BF] bg-[#EBF6FE] px-2.5 py-0.5 sm:py-1 rounded-full border border-[#D2ECFD]">
+                    <span className="text-[10px] sm:text-[11px] font-semibold text-[#0E5E99] bg-[#EBF6FE] px-2.5 py-0.5 sm:py-1 rounded-full border border-[#D2ECFD]">
                       {block.badge}
                     </span>
                   </div>
@@ -265,7 +249,10 @@ export function Contact() {
                     href={block.actionHref}
                     target={block.external ? "_blank" : undefined}
                     rel={block.external ? "noopener noreferrer" : undefined}
-                    className="inline-flex items-center gap-1.5 sm:gap-2 min-h-[38px] sm:min-h-[44px] py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-[#0B2540] group-hover:text-[#38A8F5] transition-colors"
+                    onClick={() => {
+                      if (block.title === "WhatsApp") trackWhatsAppClick("contact_card");
+                    }}
+                    className="inline-flex items-center gap-1.5 sm:gap-2 min-h-[38px] sm:min-h-[44px] py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-[#0B2540] group-hover:text-[#0E5E99] transition-colors"
                   >
                     <span>{block.actionText}</span>
                     <ExternalLink className="w-3.5 h-3.5 stroke-[2.2] transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -286,7 +273,7 @@ export function Contact() {
         >
           <div className="max-w-2xl mx-auto">
             <div className="text-center mb-5 sm:mb-6">
-              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#1278BF] bg-[#EBF6FE] px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-[#D2ECFD]">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#0E5E99] bg-[#EBF6FE] px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-[#D2ECFD]">
                 Direct Message
               </span>
               <h3 className="text-xl sm:text-3xl font-black text-[#0B2540] mt-1.5 sm:mt-2">

@@ -14,21 +14,26 @@ function isAdminEmail(email?: string | null): boolean {
   return allowed.includes(email.trim().toLowerCase());
 }
 
+function withNoIndex(response: NextResponse): NextResponse {
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return response;
+}
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Allow login page and auth endpoints
+  // Check admin protection for /admin and /api/admin
+  const isAdminRoute = pathname.startsWith("/admin");
+  const isAdminApiRoute = pathname.startsWith("/api/admin");
+
+  // Allow login page and auth endpoints (with explicit X-Robots-Tag noindex)
   if (
     pathname === "/admin/login" ||
     pathname.startsWith("/admin/auth") ||
     pathname.startsWith("/api/admin/auth")
   ) {
-    return NextResponse.next();
+    return withNoIndex(NextResponse.next());
   }
-
-  // Check admin protection for /admin and /api/admin
-  const isAdminRoute = pathname.startsWith("/admin");
-  const isAdminApiRoute = pathname.startsWith("/api/admin");
 
   if (!isAdminRoute && !isAdminApiRoute) {
     return NextResponse.next();
@@ -61,27 +66,29 @@ export function proxy(request: NextRequest) {
   }
 
   if (isAuthorized) {
-    return NextResponse.next();
+    return withNoIndex(NextResponse.next());
   }
 
   // Handle unauthorized response
   if (isAdminApiRoute) {
-    return NextResponse.json(
-      {
-        ok: false,
-        error: {
-          code: "UNAUTHORIZED",
-          message: "Admin login is required. Please sign in.",
+    return withNoIndex(
+      NextResponse.json(
+        {
+          ok: false,
+          error: {
+            code: "UNAUTHORIZED",
+            message: "Admin login is required. Please sign in.",
+          },
         },
-      },
-      { status: 401 }
+        { status: 401 }
+      )
     );
   }
 
   // Redirect page visits to /admin/login
   const loginUrl = new URL("/admin/login", request.url);
   loginUrl.searchParams.set("redirect", pathname);
-  return NextResponse.redirect(loginUrl);
+  return withNoIndex(NextResponse.redirect(loginUrl));
 }
 
 export const config = {

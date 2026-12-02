@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { siteConfig, getWhatsAppLink } from "@/config/site";
 import { Turnstile, type TurnstileRef } from "@/components/Turnstile";
+import { trackLeadGenerated, trackWhatsAppClick } from "@/lib/analytics";
 
 const TIME_SLOTS = [
   { id: "subah", label: "Morning", time: "9 AM - 12 PM" },
@@ -180,6 +181,7 @@ export function PickupBooking() {
       }
 
       // Success
+      trackLeadGenerated("pickup_booking", service);
       setBookingSuccess({
         bookingCode: json.data.bookingCode,
         message: json.data.message,
@@ -226,55 +228,31 @@ export function PickupBooking() {
           {/* ── LEFT COLUMN: Heading & Details ── */}
           <div className="lg:col-span-5 flex flex-col items-start">
             {/* Eyebrow */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1278BF] bg-[#EBF6FE] rounded-full border border-[#D2ECFD] mb-3.5 shadow-xs"
-            >
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0E5E99] bg-[#EBF6FE] rounded-full border border-[#D2ECFD] mb-3.5 shadow-xs">
               <Truck className="w-3.5 h-3.5 text-[#38A8F5]" />
               <span>Doorstep Pickup</span>
-            </motion.div>
+            </div>
 
             {/* Heading */}
-            <motion.h2
-              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: 0.08 }}
-              className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0B2540] tracking-tight leading-tight"
-            >
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0B2540] tracking-tight leading-tight">
               Schedule a Doorstep Pickup
-            </motion.h2>
+            </h2>
 
             {/* Short Note */}
-            <motion.p
-              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: 0.16 }}
-              className="mt-2.5 sm:mt-4 text-slate-600 text-xs sm:text-base lg:text-lg leading-relaxed"
-            >
+            <p className="mt-2.5 sm:mt-4 text-slate-600 text-xs sm:text-base lg:text-lg leading-relaxed">
               No need to visit our store in person. Simply fill in your details, receive an instant booking reference code, and our team will collect your garments from your doorstep.
-            </motion.p>
+            </p>
 
             {/* Feature Perks List */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: 0.24 }}
-              className="mt-4 sm:mt-8 flex flex-col gap-2.5 sm:gap-4 w-full"
-            >
+            <div className="mt-4 sm:mt-8 flex flex-col gap-2.5 sm:gap-4 w-full">
               <div className="flex items-start gap-2.5 sm:gap-3.5 p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-slate-200/70 shadow-xs">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#EBF6FE] text-[#38A8F5] flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#EBF6FE] text-[#0E5E99] flex items-center justify-center shrink-0">
                   <MapPin className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-[#0B2540]">
+                  <h3 className="text-xs sm:text-sm font-bold text-[#0B2540]">
                     Area Coverage
-                  </h4>
+                  </h3>
                   <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
                     RK Colony, Subhash Nagar, Azad Nagar, and all surrounding areas in Bhilwara.
                   </p>
@@ -282,13 +260,13 @@ export function PickupBooking() {
               </div>
 
               <div className="flex items-start gap-2.5 sm:gap-3.5 p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-slate-200/70 shadow-xs">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#EBF6FE] text-[#38A8F5] flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#EBF6FE] text-[#0E5E99] flex items-center justify-center shrink-0">
                   <Clock className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-[#0B2540]">
+                  <h3 className="text-xs sm:text-sm font-bold text-[#0B2540]">
                     Same-Day Pickup
-                  </h4>
+                  </h3>
                   <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
                     Book a morning slot and get doorstep collection the very same afternoon or evening.
                   </p>
@@ -296,19 +274,19 @@ export function PickupBooking() {
               </div>
 
               <div className="flex items-start gap-2.5 sm:gap-3.5 p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-slate-200/70 shadow-xs">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#EBF6FE] text-[#38A8F5] flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#EBF6FE] text-[#0E5E99] flex items-center justify-center shrink-0">
                   <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-[#0B2540]">
+                  <h3 className="text-xs sm:text-sm font-bold text-[#0B2540]">
                     Hygienic Protective Packaging
-                  </h4>
+                  </h3>
                   <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
                     Every cleaned garment is delivered on a premium hanger with sealed dust-proof garment bags.
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* ── RIGHT COLUMN: Form Card ── */}
@@ -385,7 +363,8 @@ export function PickupBooking() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 py-3 px-5 min-h-[48px] rounded-full font-bold text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all duration-200 flex items-center justify-center gap-2 shadow-md hover:shadow-lg"
+                      onClick={() => trackWhatsAppClick("booking_confirmation")}
+                      className="flex-1 py-3 px-5 min-h-[48px] rounded-full font-bold text-sm text-white bg-emerald-700 hover:bg-emerald-800 transition-all duration-200 flex items-center justify-center gap-2 shadow-md hover:shadow-lg"
                     >
                       <MessageCircle className="w-4 h-4 fill-white" />
                       <span>Confirm on WhatsApp</span>

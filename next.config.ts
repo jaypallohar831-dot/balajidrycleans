@@ -4,6 +4,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
+  },
   turbopack: {
     root: path.resolve(__dirname),
     rules: {
@@ -13,32 +17,36 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  async redirects() {
+  async headers() {
     return [
       {
-        source: "/whatsapp",
-        destination: "https://wa.me/918005817455",
-        permanent: false,
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
       },
       {
-        source: "/wa",
-        destination: "https://wa.me/918005817455",
-        permanent: false,
+        source: "/admin/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
-        source: "/map",
-        destination: "https://maps.app.goo.gl/QJjveVxXsVUa8yF78",
-        permanent: false,
+        source: "/api/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
-        source: "/location",
-        destination: "https://maps.app.goo.gl/QJjveVxXsVUa8yF78",
-        permanent: false,
-      },
-      {
-        source: "/ampledia",
-        destination: "https://www.instagram.com/ampledia.in/",
-        permanent: false,
+        source: "/real/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
       },
     ];
   },

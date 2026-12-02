@@ -9,6 +9,7 @@
  */
 
 import { NextRequest } from "next/server";
+import { revalidateTag } from "next/cache";
 import { getAuthenticatedAdmin } from "@/lib/auth";
 import {
   getAllWorksForAdmin,
@@ -17,6 +18,14 @@ import {
   deleteWorkItem,
 } from "@/lib/worksStore";
 import { ok, fail } from "@/lib/response";
+
+function revalidateWorksCacheSafe() {
+  try {
+    revalidateTag("works", "max");
+  } catch {
+    // Safe outside Next.js request lifecycle (e.g. CLI test runner)
+  }
+}
 
 export async function GET(request: NextRequest) {
   const admin = await getAuthenticatedAdmin(request);
@@ -83,6 +92,7 @@ export async function POST(request: NextRequest) {
       display_order: typeof display_order === "number" ? display_order : 0,
     });
 
+    revalidateWorksCacheSafe();
     return ok(created, 201);
   } catch (err: unknown) {
     console.error("[AdminWork:POST_ERROR]", err);
@@ -109,6 +119,7 @@ export async function PUT(request: NextRequest) {
       return fail("NOT_FOUND", "Work project not found.", 404);
     }
 
+    revalidateWorksCacheSafe();
     return ok(updated);
   } catch (err: unknown) {
     console.error("[AdminWork:PUT_ERROR]", err);
@@ -135,6 +146,7 @@ export async function DELETE(request: NextRequest) {
       return fail("NOT_FOUND", "Failed to delete work project.", 404);
     }
 
+    revalidateWorksCacheSafe();
     return ok({ message: "Work project deleted successfully." });
   } catch (err: unknown) {
     console.error("[AdminWork:DELETE_ERROR]", err);

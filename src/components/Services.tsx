@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import Link from "next/link";
+import { motion, type Variants } from "framer-motion";
 import {
   Sparkles,
   ArrowRight,
@@ -14,6 +15,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { siteConfig, getWhatsAppLink } from "@/config/site";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 // Icon mapping based on siteConfig
 const iconMap = {
@@ -50,7 +52,6 @@ const cardVariants: Variants = {
 };
 
 export function Services() {
-  const prefersReduced = useReducedMotion();
   const [services, setServices] = useState(siteConfig.services);
 
   useEffect(() => {
@@ -100,42 +101,24 @@ export function Services() {
       <div className="container-site">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-14">
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1278BF] bg-[#EBF6FE] rounded-full border border-[#D2ECFD] mb-2.5 sm:mb-3.5 shadow-xs"
-          >
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0E5E99] bg-[#EBF6FE] rounded-full border border-[#D2ECFD] mb-2.5 sm:mb-3.5 shadow-xs">
             <Sparkles className="w-3.5 h-3.5 text-[#38A8F5]" />
             <span>Our Services</span>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0B2540] tracking-tight leading-tight"
-          >
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0B2540] tracking-tight leading-tight">
             Tailored Care for Every Garment
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="mt-2.5 sm:mt-3.5 text-slate-600 text-xs sm:text-base lg:text-lg max-w-xl mx-auto leading-relaxed"
-          >
+          <p className="mt-2.5 sm:mt-3.5 text-slate-600 text-xs sm:text-base lg:text-lg max-w-xl mx-auto leading-relaxed">
             From delicate bridal wear to everyday business formals, our modern fabric care ensures garments stay spotless, vibrant, and protected.
-          </motion.p>
+          </p>
         </div>
 
         {/* 6 Services Responsive Grid */}
         <motion.div
           variants={containerVariants}
-          initial={prefersReduced ? false : "hidden"}
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 items-stretch"
@@ -173,7 +156,8 @@ export function Services() {
                     href={whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 sm:gap-2 min-h-[38px] sm:min-h-[44px] py-1 text-xs sm:text-sm font-semibold text-[#0B2540] group-hover:text-[#38A8F5] transition-colors"
+                    onClick={() => trackWhatsAppClick("service_card", service.title)}
+                    className="inline-flex items-center gap-1.5 sm:gap-2 min-h-[38px] sm:min-h-[44px] py-1 text-xs sm:text-sm font-semibold text-[#0B2540] group-hover:text-[#0E5E99] transition-colors"
                   >
                     <span>Inquire on WhatsApp</span>
                     <ArrowRight className="w-3.5 h-3.5 stroke-[2.2] transform group-hover:translate-x-1 transition-transform" />
@@ -183,7 +167,8 @@ export function Services() {
                     href={whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-50 group-hover:bg-[#EBF6FE] text-slate-400 group-hover:text-[#38A8F5] flex items-center justify-center transition-colors"
+                    onClick={() => trackWhatsAppClick("service_card_icon", service.title)}
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-50 group-hover:bg-[#EBF6FE] text-slate-500 group-hover:text-[#0E5E99] flex items-center justify-center transition-colors"
                     aria-label={`Inquire about ${service.title} on WhatsApp`}
                   >
                     <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current/10" />
@@ -193,6 +178,16 @@ export function Services() {
             );
           })}
         </motion.div>
+
+        <div className="mt-8 sm:mt-10 text-center">
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#EBF6FE] hover:bg-[#D2ECFD] text-[#0E5E99] text-xs sm:text-sm font-bold border border-[#A5D8FB]/60 transition-colors"
+          >
+            <span>View Complete Service Guide &amp; Bhilwara Coverage</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -6,5 +6,8 @@ export function GET(request: Request) {
   const text = searchParams.get("text") || undefined;
   const redirectUrl = getWhatsAppLink(text);
 
-  return NextResponse.redirect(redirectUrl, { status: 307 });
+  return NextResponse.redirect(redirectUrl, {
+    status: 307,
+    headers: { "X-Robots-Tag": "noindex, nofollow" },
+  });
 }

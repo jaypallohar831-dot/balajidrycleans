@@ -68,42 +68,24 @@ export function WhyChooseUs() {
       <div className="container-site">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-14">
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1278BF] bg-[#EBF6FE] rounded-full border border-[#D2ECFD] mb-2.5 sm:mb-3.5 shadow-xs"
-          >
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0E5E99] bg-[#EBF6FE] rounded-full border border-[#D2ECFD] mb-2.5 sm:mb-3.5 shadow-xs">
             <ShieldCheck className="w-3.5 h-3.5 text-[#38A8F5]" />
             <span>Why Choose Us</span>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0B2540] tracking-tight leading-tight"
-          >
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0B2540] tracking-tight leading-tight">
             Why Balaji Dry Cleaners
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: 0.16 }}
-            className="mt-2.5 sm:mt-3.5 text-slate-600 text-xs sm:text-base lg:text-lg max-w-xl mx-auto leading-relaxed"
-          >
+          <p className="mt-2.5 sm:mt-3.5 text-slate-600 text-xs sm:text-base lg:text-lg max-w-xl mx-auto leading-relaxed">
             We understand that every garment carries special memories. That is why we treat every piece with the utmost care, precision, and respect.
-          </motion.p>
+          </p>
         </div>
 
         {/* 4-Point Grid */}
         <motion.div
           variants={containerVariants}
-          initial={prefersReduced ? false : "hidden"}
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
           className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-6 lg:gap-8 items-stretch"

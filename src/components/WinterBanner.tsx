@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Snowflake, MessageCircle, ArrowRight } from "lucide-react";
 import { siteConfig, getWhatsAppLink } from "@/config/site";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 const WINTER_ITEMS = [
   "Quilts & Blankets",
@@ -176,7 +177,8 @@ export function WinterBanner() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 min-h-[44px] sm:min-h-[48px] rounded-full font-bold text-xs sm:text-base text-white bg-[#38A8F5] hover:bg-[#1B96E6] active:scale-95 transition-all duration-200 shadow-md hover:shadow-lg shadow-sky-500/25"
+              onClick={() => trackWhatsAppClick("winter_banner")}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 min-h-[44px] sm:min-h-[48px] rounded-full font-bold text-xs sm:text-base text-[#0B2540] bg-[#38A8F5] hover:bg-[#6EC0F8] active:scale-95 transition-all duration-200 shadow-md hover:shadow-lg shadow-sky-500/25"
             >
               <MessageCircle className="w-4 h-4 fill-white/25 stroke-[2.2]" />
               <span>Book Winter Cleaning</span>

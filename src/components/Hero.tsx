@@ -10,8 +10,9 @@ import {
 } from "framer-motion";
 import { MapPin, MessageCircle, ArrowDown, Sparkles } from "lucide-react";
 import { siteConfig, getWhatsAppLink } from "@/config/site";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
-// Helper for count-up animation
+// Helper for count-up animation (SSR renders real stat immediately)
 function StatCounter({ rawValue }: { rawValue: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-20px" });
@@ -21,15 +22,13 @@ function StatCounter({ rawValue }: { rawValue: string }) {
   const numericPart = parseInt(rawValue.replace(/[^0-9]/g, ""), 10) || 0;
   const suffix = rawValue.replace(/[0-9,]/g, "");
 
-  const [displayValue, setDisplayValue] = useState(
-    prefersReduced ? rawValue : "0" + suffix
-  );
+  const [displayValue, setDisplayValue] = useState(rawValue);
 
   useEffect(() => {
     if (!isInView || prefersReduced) return;
 
     const controls = animate(0, numericPart, {
-      duration: 1.8,
+      duration: 1.4,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (latest) => {
         const rounded = Math.floor(latest);
@@ -148,63 +147,36 @@ export function Hero() {
 
           {/* LEFT / TOP: Copy, CTAs, and Stats */}
           <div className="order-1 lg:order-1 lg:col-span-7 flex flex-col items-start text-left">
-            {/* Pill Label */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-semibold text-[#0E5E99] bg-white/90 border border-[#A5D8FB]/70 shadow-xs backdrop-blur-sm"
-            >
+            {/* Pill Label (SSR visible immediately for fast FCP/LCP) */}
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-semibold text-[#0E5E99] bg-white/90 border border-[#A5D8FB]/70 shadow-xs backdrop-blur-sm">
               <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#38A8F5]" />
               <span>RK Colony, Bhilwara</span>
-            </motion.div>
+            </div>
 
-            {/* Headline with Staggered Word-by-Word Reveal */}
+            {/* Headline — immediately visible at opacity 1 for instant LCP & clean crawl */}
             <h1 className="mt-2.5 sm:mt-5 text-2.5xl sm:text-4.5xl lg:text-5.5xl xl:text-6xl font-extrabold text-[#0B2540] tracking-tight leading-[1.15]">
               {headlineWords.map((word, idx) => (
-                <span
-                  key={idx}
-                  className="inline-block mr-1.5 sm:mr-3 overflow-hidden py-0.5"
-                >
-                  <motion.span
-                    initial={prefersReduced ? false : { y: "100%", opacity: 0 }}
-                    animate={{ y: "0%", opacity: 1 }}
-                    transition={{
-                      duration: 0.55,
-                      delay: 0.15 + idx * 0.11,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                    className="inline-block"
-                  >
-                    {word}
-                  </motion.span>
+                <span key={idx}>
+                  {word}
+                  {idx < headlineWords.length - 1 ? " " : ""}
                 </span>
               ))}
             </h1>
 
             {/* 2-Line Subtext */}
-            <motion.p
-              initial={prefersReduced ? false : { opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-              className="mt-2 sm:mt-4 text-xs sm:text-base lg:text-lg text-slate-700 max-w-xl leading-relaxed"
-            >
+            <p className="mt-2 sm:mt-4 text-xs sm:text-base lg:text-lg text-slate-700 max-w-xl leading-relaxed">
               Bhilwara&apos;s trusted dry cleaning and laundry specialists. Spotless shine,
               delicate fabric preservation, and reliable doorstep service in RK Colony.
-            </motion.p>
+            </p>
 
             {/* Action Buttons */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.72 }}
-              className="mt-4 sm:mt-8 flex flex-row items-center gap-2 sm:gap-4 w-full sm:w-auto"
-            >
+            <div className="mt-4 sm:mt-8 flex flex-row items-center gap-2 sm:gap-4 w-full sm:w-auto">
               {/* Primary Dark Pill Button: Book Pickup */}
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("hero_book_pickup")}
                 className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-7 py-2.5 sm:py-3.5 rounded-full font-bold text-xs sm:text-base text-white bg-[#0B2540] hover:bg-[#163A5C] active:scale-95 transition-all duration-200 shadow-md hover:shadow-lg min-h-[42px] sm:min-h-[48px]"
               >
                 <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white/20 stroke-[2.2]" />
@@ -218,9 +190,9 @@ export function Hero() {
                 className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-7 py-2.5 sm:py-3.5 rounded-full font-bold text-xs sm:text-base text-[#0B2540] bg-white/90 hover:bg-white border sm:border-2 border-[#38A8F5] active:scale-95 transition-all duration-200 shadow-xs min-h-[42px] sm:min-h-[48px]"
               >
                 <span>Services</span>
-                <ArrowDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#38A8F5]" />
+                <ArrowDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0E5E99]" />
               </a>
-            </motion.div>
+            </div>
           </div>
 
           {/* RIGHT / MIDDLE: Crisp White Shirt + Bubbles */}
@@ -262,23 +234,17 @@ export function Hero() {
                 ))}
               </div>
 
-              {/* Swaying White Shirt with soft radial edge blending */}
+              {/* Swaying White Shirt with immediate opacity 1 & fetchPriority high for LCP */}
               <motion.div
-                initial={prefersReduced ? false : { opacity: 0, scale: 0.92, y: 20 }}
+                initial={false}
                 animate={
                   prefersReduced
-                    ? { opacity: 1 }
+                    ? undefined
                     : {
-                        opacity: 1,
-                        scale: 1,
-                        y: 0,
                         rotate: [-2.2, 2.2, -2.2],
                       }
                 }
                 transition={{
-                  opacity: { duration: 0.6, ease: "easeOut" },
-                  scale: { duration: 0.6, ease: "easeOut" },
-                  y: { duration: 0.6, ease: "easeOut" },
                   rotate: {
                     duration: 4.8,
                     repeat: Infinity,
@@ -290,9 +256,10 @@ export function Hero() {
               >
                 <Image
                   src="/hero-shirt.jpg"
-                  alt="Spotless crisp white shirt hanging fresh on a clothesline"
+                  alt="Spotless crisp white shirt hanging fresh after steam dry cleaning at Balaji Dry Cleaners Bhilwara"
                   fill
                   priority
+                  fetchPriority="high"
                   sizes="(max-width: 640px) 190px, (max-width: 1024px) 340px, 440px"
                   className="object-contain filter contrast-[1.02] brightness-[1.01]"
                 />
@@ -300,14 +267,13 @@ export function Hero() {
 
               {/* Steam Pressed Badge floating */}
               <motion.div
-                initial={prefersReduced ? false : { scale: 0.8, opacity: 0 }}
+                initial={false}
                 animate={
                   prefersReduced
-                    ? { opacity: 1, scale: 1 }
+                    ? undefined
                     : {
-                        opacity: 1,
-                        scale: [1, 1.08, 1],
-                        rotate: [0, 4, -4, 0],
+                        scale: [1, 1.06, 1],
+                        rotate: [0, 3, -3, 0],
                       }
                 }
                 transition={{
@@ -325,12 +291,7 @@ export function Hero() {
 
           {/* Stats Bar (Spanning across full bottom row) */}
           <div className="order-3 lg:col-span-12 w-full pt-3 sm:pt-6 border-t border-[#A5D8FB]/60">
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.95 }}
-              className="w-full grid grid-cols-3 gap-2 sm:gap-6 text-center sm:text-left"
-            >
+            <div className="w-full grid grid-cols-3 gap-2 sm:gap-6 text-center sm:text-left">
               {siteConfig.stats.map((stat, idx) => (
                 <div key={idx} className="flex flex-col">
                   <span className="text-lg sm:text-2xl lg:text-3.5xl font-black text-[#0B2540] tracking-tight">
@@ -341,7 +302,7 @@ export function Hero() {
                   </span>
                 </div>
               ))}
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>

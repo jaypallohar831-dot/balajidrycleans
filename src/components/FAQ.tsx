@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronDown, HelpCircle, PhoneCall, Sparkles } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { trackPhoneClick } from "@/lib/analytics";
 
 const FAQS = [
   {
@@ -61,7 +62,7 @@ export function FAQ() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF6FE] text-[#1278BF] text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-2.5 sm:mb-3.5 border border-[#D2ECFD]">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF6FE] text-[#0E5E99] text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-2.5 sm:mb-3.5 border border-[#D2ECFD]">
             <HelpCircle className="w-3.5 h-3.5 text-[#38A8F5]" />
             <span>Got Questions?</span>
           </div>
@@ -149,6 +150,7 @@ export function FAQ() {
           </div>
           <a
             href={`tel:+${siteConfig.whatsapp}`}
+            onClick={() => trackPhoneClick("faq_banner")}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B2540] hover:bg-[#163A5C] text-white text-xs sm:text-sm font-bold transition-all shadow-sm shrink-0"
           >
             <PhoneCall className="w-3.5 h-3.5" />

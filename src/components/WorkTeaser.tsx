@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Sparkles, ArrowRight, CheckCircle2 } from "lucide-react";
 
-interface WorkPreviewItem {
+export interface WorkPreviewItem {
   id: string;
   title: string;
   category: string;
@@ -13,11 +14,17 @@ interface WorkPreviewItem {
   tag_text?: string | null;
 }
 
-export function WorkTeaser() {
-  const [items, setItems] = useState<WorkPreviewItem[]>([]);
+export function WorkTeaser({
+  initialItems = [],
+}: {
+  initialItems?: WorkPreviewItem[];
+}) {
+  const [items, setItems] = useState<WorkPreviewItem[]>(initialItems);
   const [activeViews, setActiveViews] = useState<Record<string, "after" | "before">>({});
 
   useEffect(() => {
+    if (initialItems.length > 0) return;
+
     fetch("/api/work")
       .then((res) => res.json())
       .then((json) => {
@@ -26,7 +33,7 @@ export function WorkTeaser() {
         }
       })
       .catch((err) => console.error("Work teaser load failed:", err));
-  }, []);
+  }, [initialItems.length]);
 
   if (items.length === 0) return null;
 
@@ -36,15 +43,15 @@ export function WorkTeaser() {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-10">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF6FE] text-[#1278BF] text-[11px] sm:text-xs font-bold mb-2 sm:mb-3 border border-[#D2ECFD]">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF6FE] text-[#0E5E99] text-[11px] sm:text-xs font-bold mb-2 sm:mb-3 border border-[#D2ECFD]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>PROVEN RESULTS</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-black text-[#0B2540] tracking-tight">
-              Before & After Gallery — <span className="text-[#1278BF]">Real Proof</span>
+              Before & After Gallery — <span className="text-[#0E5E99]">Real Proof</span>
             </h2>
             <p className="text-xs sm:text-base text-slate-600 mt-1.5 sm:mt-2 max-w-xl">
-              Explore our actual dry cleaning and steam press results on designer lehengas, suits, and winter blazers.
+              Explore our actual dry cleaning and steam press results on designer lehengas, suits, and living room upholstery.
             </p>
           </div>
 
@@ -66,6 +73,10 @@ export function WorkTeaser() {
                 ? item.before_image
                 : item.after_image;
 
+            const descriptiveAlt = `${item.title} — ${
+              currentView === "before" ? "Before treatment" : "After dry cleaning"
+            } (${item.category}) at Balaji Dry Cleaners Bhilwara`;
+
             return (
               <div
                 key={item.id}
@@ -73,22 +84,24 @@ export function WorkTeaser() {
               >
                 <div>
                   <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={currentImg}
-                      alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      alt={descriptiveAlt}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
 
-                    <div className="absolute top-2 left-2">
-                      <span className="bg-[#0B2540]/90 backdrop-blur-md text-white text-[9.5px] font-bold px-2 py-0.5 rounded-full shadow-xs">
+                    <div className="absolute top-2 left-2 z-10">
+                      <span className="bg-[#0B2540]/95 backdrop-blur-md text-white text-[9.5px] font-bold px-2 py-0.5 rounded-full shadow-xs">
                         {item.category}
                       </span>
                     </div>
 
                     {item.before_image && (
-                      <div className="absolute bottom-2 inset-x-2 flex items-center justify-between">
-                        <div className="bg-black/80 backdrop-blur-md p-0.5 rounded-full flex items-center gap-0.5 border border-white/20">
+                      <div className="absolute bottom-2 inset-x-2 flex items-center justify-between z-10">
+                        <div className="bg-black/85 backdrop-blur-md p-0.5 rounded-full flex items-center gap-0.5 border border-white/20">
                           <button
                             type="button"
                             onClick={() =>
@@ -96,8 +109,8 @@ export function WorkTeaser() {
                             }
                             className={`px-2 py-0.5 rounded-full text-[9.5px] font-extrabold transition-all cursor-pointer ${
                               currentView === "before"
-                                ? "bg-amber-500 text-white"
-                                : "text-slate-300 hover:text-white"
+                                ? "bg-amber-700 text-white"
+                                : "text-slate-200 hover:text-white"
                             }`}
                           >
                             BEFORE
@@ -109,8 +122,8 @@ export function WorkTeaser() {
                             }
                             className={`px-2 py-0.5 rounded-full text-[9.5px] font-extrabold transition-all cursor-pointer ${
                               currentView === "after"
-                                ? "bg-emerald-500 text-white"
-                                : "text-slate-300 hover:text-white"
+                                ? "bg-emerald-700 text-white"
+                                : "text-slate-200 hover:text-white"
                             }`}
                           >
                             AFTER
@@ -121,11 +134,11 @@ export function WorkTeaser() {
                   </div>
 
                   <div className="p-3.5 sm:p-5">
-                    <h3 className="font-bold text-sm sm:text-base text-[#0B2540] group-hover:text-[#1278BF] transition-colors line-clamp-1">
+                    <h3 className="font-bold text-sm sm:text-base text-[#0B2540] group-hover:text-[#0E5E99] transition-colors line-clamp-1">
                       {item.title}
                     </h3>
                     {item.tag_text && (
-                      <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-sky-50 text-[#1278BF] text-[10px] font-bold">
+                      <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-sky-50 text-[#0E5E99] text-[10px] font-bold">
                         <CheckCircle2 className="w-3 h-3 shrink-0" />
                         <span>{item.tag_text}</span>
                       </div>
@@ -139,7 +152,7 @@ export function WorkTeaser() {
                     className="w-full py-1.5 sm:py-2 px-3 rounded-lg sm:rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <span>Full Details & Results</span>
-                    <ArrowRight className="w-3 h-3 text-[#1278BF]" />
+                    <ArrowRight className="w-3 h-3 text-[#0E5E99]" />
                   </Link>
                 </div>
               </div>

@@ -53,36 +53,18 @@ export function Process() {
       <div className="container-site">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-16">
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1278BF] bg-[#EBF6FE] rounded-full border border-[#D2ECFD] mb-2.5 sm:mb-3.5 shadow-xs"
-          >
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0E5E99] bg-[#EBF6FE] rounded-full border border-[#D2ECFD] mb-2.5 sm:mb-3.5 shadow-xs">
             <Sparkles className="w-3.5 h-3.5 text-[#38A8F5]" />
             <span>How It Works</span>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0B2540] tracking-tight leading-tight"
-          >
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0B2540] tracking-tight leading-tight">
             Simple 4-Step Process
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="mt-2.5 sm:mt-3.5 text-slate-600 text-xs sm:text-base lg:text-lg max-w-xl mx-auto leading-relaxed"
-          >
+          <p className="mt-2.5 sm:mt-3.5 text-slate-600 text-xs sm:text-base lg:text-lg max-w-xl mx-auto leading-relaxed">
             Simple, transparent, and completely hassle-free — your garments restored to perfection in 4 easy steps.
-          </motion.p>
+          </p>
         </div>
 
         {/* ── DESKTOP HORIZONTAL TIMELINE (Hidden on mobile / tablet < lg) ── */}
