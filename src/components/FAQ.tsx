@@ -86,11 +86,10 @@ export function FAQ() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-20px" }}
                 transition={{ duration: 0.35, delay: index * 0.06 }}
-                className={`rounded-xl sm:rounded-2xl border transition-all duration-200 overflow-hidden ${
-                  isOpen
+                className={`rounded-xl sm:rounded-2xl border transition-all duration-200 overflow-hidden ${isOpen
                     ? "bg-white border-[#38A8F5]/50 shadow-md shadow-[#1278BF]/5"
                     : "bg-white/80 hover:bg-white border-slate-200/80 shadow-xs"
-                }`}
+                  }`}
               >
                 <button
                   type="button"
@@ -103,11 +102,10 @@ export function FAQ() {
                     {faq.question}
                   </span>
                   <div
-                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                      isOpen
+                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${isOpen
                         ? "bg-[#EBF6FE] text-[#1278BF] rotate-180"
                         : "bg-slate-100 text-slate-500"
-                    }`}
+                      }`}
                   >
                     <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </div>

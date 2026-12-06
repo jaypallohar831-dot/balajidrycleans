@@ -9,10 +9,14 @@ import { getAuthenticatedAdmin } from "@/lib/auth";
 import { getServiceClient } from "@/lib/supabase/server";
 import { fail } from "@/lib/response";
 
-function escapeCsvCell(val: any): string {
+function escapeCsvCell(val: unknown): string {
   if (val === null || val === undefined) return '""';
-  const str = String(val).replace(/"/g, '""');
-  return `"${str}"`;
+  let str = String(val);
+  // Neutralize CSV/Excel formula injection (=, +, -, @, tab, CR)
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = `'${str}`;
+  }
+  return `"${str.replace(/"/g, '""')}"`;
 }
 
 export async function GET(request: NextRequest) {
@@ -22,9 +26,13 @@ export async function GET(request: NextRequest) {
   }
 
   const { searchParams } = request.nextUrl;
-  const type = searchParams.get("type") || "bookings";
-  const dateFrom = searchParams.get("dateFrom") || "";
-  const dateTo = searchParams.get("dateTo") || "";
+  const rawType = searchParams.get("type") || "bookings";
+  const type = rawType === "inquiries" ? "inquiries" : "bookings";
+  const dateRe = /^\d{4}-\d{2}-\d{2}$/;
+  const rawFrom = searchParams.get("dateFrom")?.trim() || "";
+  const rawTo = searchParams.get("dateTo")?.trim() || "";
+  const dateFrom = dateRe.test(rawFrom) ? rawFrom : "";
+  const dateTo = dateRe.test(rawTo) ? rawTo : "";
 
   const isMock =
     !process.env.NEXT_PUBLIC_SUPABASE_URL ||

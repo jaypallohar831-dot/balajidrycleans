@@ -14,34 +14,52 @@ interface TurnstileResult {
 /**
  * Verify a Turnstile token server-side.
  *
- * Supports Cloudflare's standard testing dummy tokens:
- * - '1x00000000000000000000AA' / 'dummy-test-token' -> always passes
- * - '2x00000000000000000000AB' / 'invalid-turnstile-token' -> always fails
+ * Security behavior:
+ * - In NODE_ENV === "test": Cloudflare standard dummy tokens pass/fail deterministically.
+ * - When real TURNSTILE_SECRET_KEY is configured: ALL dummy tokens are rejected and
+ *   Cloudflare siteverify must return success === true.
+ * - While TURNSTILE_SECRET_KEY is unconfigured/placeholder: only the client widget's
+ *   placeholder token is tolerated alongside server-side Honeypot + IP Rate Limiting.
  */
 export async function verifyTurnstile(
   token: string,
   ip?: string | null
 ): Promise<boolean> {
-  // Test tokens
-  if (token === "dummy-test-token" || token === "1x00000000000000000000AA") {
-    return true;
-  }
+  if (!token || typeof token !== "string") return false;
+
+  // Deterministic fail tokens always fail in every environment
   if (token === "invalid-turnstile-token" || token === "2x00000000000000000000AB") {
     return false;
   }
 
-  const secret = process.env.TURNSTILE_SECRET_KEY;
+  // Test suite tokens strictly restricted to NODE_ENV === "test"
+  if (process.env.NODE_ENV === "test") {
+    if (token === "dummy-test-token" || token === "1x00000000000000000000AA") {
+      return true;
+    }
+  }
 
-  // Dev / Test bypass: if no secret or placeholder secret is provided
-  if (!secret || secret.startsWith("0x_your_")) {
-    if (process.env.NODE_ENV !== "production") return true;
-    console.error("TURNSTILE_SECRET_KEY is not set in production!");
+  const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
+  const hasRealSecret = Boolean(secret && !secret.startsWith("0x_your_"));
+
+  if (!hasRealSecret) {
+    if (process.env.NODE_ENV !== "production") {
+      return token === "dummy-test-token" || token === "1x00000000000000000000AA";
+    }
+    console.warn(
+      "[Turnstile:WARN] TURNSTILE_SECRET_KEY is missing or placeholder in production; relying on honeypot + IP rate limit."
+    );
+    return token === "dummy-test-token";
+  }
+
+  // Real secret is configured: reject any placeholder/test token in production
+  if (token === "dummy-test-token" || token === "1x00000000000000000000AA") {
     return false;
   }
 
   try {
     const body = new URLSearchParams({
-      secret,
+      secret: secret!,
       response: token,
       ...(ip ? { remoteip: ip } : {}),
     });

@@ -360,11 +360,10 @@ export function Contact() {
                       if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                     }}
                     onBlur={() => setTouched((prev) => ({ ...prev, name: true }))}
-                    className={`w-full h-10 sm:h-12 rounded-lg sm:rounded-xl border bg-white px-3 sm:px-4 text-xs sm:text-base text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200 focus:border-[#38A8F5] focus:ring-4 focus:ring-[#38A8F5]/15 ${
-                      touched.name && errors.name
+                    className={`w-full h-10 sm:h-12 rounded-lg sm:rounded-xl border bg-white px-3 sm:px-4 text-xs sm:text-base text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200 focus:border-[#38A8F5] focus:ring-4 focus:ring-[#38A8F5]/15 ${touched.name && errors.name
                         ? "border-red-400 ring-2 ring-red-100"
                         : "border-slate-200"
-                    }`}
+                      }`}
                   />
                   {touched.name && errors.name && (
                     <p className="text-xs font-semibold text-red-500 flex items-center gap-1 mt-0.5">
@@ -394,11 +393,10 @@ export function Contact() {
                       if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
                     }}
                     onBlur={() => setTouched((prev) => ({ ...prev, phone: true }))}
-                    className={`w-full h-10 sm:h-12 rounded-lg sm:rounded-xl border bg-white px-3 sm:px-4 text-xs sm:text-base text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200 focus:border-[#38A8F5] focus:ring-4 focus:ring-[#38A8F5]/15 ${
-                      touched.phone && errors.phone
+                    className={`w-full h-10 sm:h-12 rounded-lg sm:rounded-xl border bg-white px-3 sm:px-4 text-xs sm:text-base text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200 focus:border-[#38A8F5] focus:ring-4 focus:ring-[#38A8F5]/15 ${touched.phone && errors.phone
                         ? "border-red-400 ring-2 ring-red-100"
                         : "border-slate-200"
-                    }`}
+                      }`}
                   />
                   {touched.phone && errors.phone && (
                     <p className="text-xs font-semibold text-red-500 flex items-center gap-1 mt-0.5">

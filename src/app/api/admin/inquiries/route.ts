@@ -87,9 +87,10 @@ export async function GET(request: NextRequest) {
       .from("inquiries")
       .select("*", { count: "exact" });
 
-    if (q) {
+    const safeQ = q.replace(/[,()*%\\]/g, "").slice(0, 64);
+    if (safeQ) {
       query = query.or(
-        `name.ilike.%${q}%,phone.ilike.%${q}%,message.ilike.%${q}%`
+        `name.ilike.%${safeQ}%,phone.ilike.%${safeQ}%,message.ilike.%${safeQ}%`
       );
     }
 
@@ -97,10 +98,11 @@ export async function GET(request: NextRequest) {
       query = query.eq("status", status as any);
     }
 
-    if (dateFrom) {
+    const dateRe = /^\d{4}-\d{2}-\d{2}$/;
+    if (dateFrom && dateRe.test(dateFrom)) {
       query = query.gte("created_at", dateFrom);
     }
-    if (dateTo) {
+    if (dateTo && dateRe.test(dateTo)) {
       query = query.lte("created_at", dateTo);
     }
 
@@ -110,7 +112,7 @@ export async function GET(request: NextRequest) {
 
     if (error) {
       console.error("[AdminInquiries:DB_ERROR]", error.message);
-      return fail("SERVER_ERROR", error.message, 500);
+      return fail("SERVER_ERROR", "Failed to retrieve customer inquiries.", 500);
     }
 
     return ok({

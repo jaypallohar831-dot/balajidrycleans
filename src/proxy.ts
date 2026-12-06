@@ -1,16 +1,21 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-
-const ADMIN_COOKIE = "bdc_admin_email";
+import { ADMIN_COOKIE_NAME, verifyAdminSessionToken } from "@/lib/session";
 
 function isAdminEmail(email?: string | null): boolean {
   if (!email) return false;
-  const rawList = process.env.ADMIN_EMAILS || "admin@example.com,owner@example.com";
+  const rawList =
+    process.env.ADMIN_EMAILS ||
+    (process.env.NODE_ENV === "production"
+      ? ""
+      : "admin@example.com,owner@example.com");
+
   const allowed = rawList
     .split(",")
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);
 
+  if (allowed.length === 0) return false;
   return allowed.includes(email.trim().toLowerCase());
 }
 
@@ -19,14 +24,13 @@ function withNoIndex(response: NextResponse): NextResponse {
   return response;
 }
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Check admin protection for /admin and /api/admin
   const isAdminRoute = pathname.startsWith("/admin");
   const isAdminApiRoute = pathname.startsWith("/api/admin");
 
-  // Allow login page and auth endpoints (with explicit X-Robots-Tag noindex)
+  // Allow login page, OTP callback, and auth endpoints (with explicit X-Robots-Tag noindex)
   if (
     pathname === "/admin/login" ||
     pathname.startsWith("/admin/auth") ||
@@ -39,29 +43,26 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Check authorization
   let isAuthorized = false;
 
-  // 1. Check Bearer token or test header
+  // 1. Test-only Bearer token (strictly disabled outside NODE_ENV === "test")
   const authHeader = request.headers.get("authorization");
   if (
-    authHeader === "Bearer test-admin-token" ||
-    authHeader === "Bearer dev-admin-token"
+    process.env.NODE_ENV === "test" &&
+    (authHeader === "Bearer test-admin-token" ||
+      authHeader === "Bearer dev-admin-token")
   ) {
     isAuthorized = true;
   }
 
-  // 2. Check HTTP-only cookie
-  const adminCookie = request.cookies.get(ADMIN_COOKIE)?.value;
-  if (adminCookie && isAdminEmail(adminCookie)) {
-    isAuthorized = true;
-  }
-
-  // 3. Check for Supabase auth cookies
-  for (const cookie of request.cookies.getAll()) {
-    if (cookie.name.includes("-auth-token") && cookie.value) {
-      isAuthorized = true;
-      break;
+  // 2. Cryptographically verify HMAC-signed HTTP-only admin session cookie
+  if (!isAuthorized) {
+    const signedCookie = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
+    if (signedCookie) {
+      const session = await verifyAdminSessionToken(signedCookie);
+      if (session && isAdminEmail(session.email)) {
+        isAuthorized = true;
+      }
     }
   }
 
@@ -85,7 +86,7 @@ export function proxy(request: NextRequest) {
     );
   }
 
-  // Redirect page visits to /admin/login
+  // Redirect unauthorized page visits to /admin/login
   const loginUrl = new URL("/admin/login", request.url);
   loginUrl.searchParams.set("redirect", pathname);
   return withNoIndex(NextResponse.redirect(loginUrl));

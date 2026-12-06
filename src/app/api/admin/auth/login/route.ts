@@ -1,18 +1,28 @@
 /**
  * POST /api/admin/auth/login
  * ───────────────────────────
- * Handles admin login via magic link or dev authentication.
- * Checks that the email is in ADMIN_EMAILS.
+ * Rate-limited admin login initiator.
+ * Sends a Supabase OTP / Magic Link email without issuing any session cookie
+ * until the link or 6-digit code is verified.
  */
 
-import { NextRequest, NextResponse } from "next/server";
-import { isAdminEmail, ADMIN_COOKIE_NAME } from "@/lib/auth";
-import { getServiceClient } from "@/lib/supabase/server";
-import { ok, fail } from "@/lib/response";
+import { NextRequest } from "next/server";
+import { createClient } from "@supabase/supabase-js";
+import { isAdminEmail } from "@/lib/auth";
+import { ADMIN_COOKIE_NAME, createAdminSessionToken } from "@/lib/session";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { ok, fail, ERRORS } from "@/lib/response";
 
 export async function POST(request: NextRequest) {
   try {
-    const { email } = await request.json();
+    const ip = getClientIp(request);
+    const allowed = await checkRateLimit(ip, "admin-login");
+    if (!allowed) {
+      return ERRORS.RATE_LIMIT();
+    }
+
+    const body = await request.json();
+    const email = body?.email;
 
     if (!email || typeof email !== "string") {
       return fail("VALIDATION_ERROR", "Email address is required.", 422);
@@ -20,62 +30,87 @@ export async function POST(request: NextRequest) {
 
     const cleanEmail = email.trim().toLowerCase();
 
-    // 1. Authorization check against ADMIN_EMAILS
+    // Authorization check against ADMIN_EMAILS allowlist
     if (!isAdminEmail(cleanEmail)) {
       return fail(
         "FORBIDDEN",
-        "Your email is not on the authorized admin list. Please use an authorized email.",
+        "Your email is not on the authorized admin list.",
         403
       );
     }
 
-    // 2. Supabase Magic Link Send
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     const isMock =
-      !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-      process.env.NEXT_PUBLIC_SUPABASE_URL.includes("YOUR_PROJECT");
+      !supabaseUrl ||
+      !supabaseAnonKey ||
+      supabaseUrl.includes("YOUR_PROJECT");
 
-    if (!isMock) {
-      try {
-        const db = getServiceClient();
-        const origin = request.nextUrl.origin;
-        const { error } = await db.auth.signInWithOtp({
-          email: cleanEmail,
-          options: {
-            emailRedirectTo: `${origin}/admin`,
-          },
-        });
-
-        if (error) {
-          console.error("[AdminAuth:OTP_ERROR]", error.message);
-          return fail("SERVER_ERROR", `Failed to send magic link: ${error.message}`, 500);
-        }
-      } catch (err: any) {
-        console.warn("[AdminAuth:OTP_FAIL_DEV_BYPASS]", err?.message);
+    // Local mock dev mode ONLY (strictly disabled in production)
+    if (isMock) {
+      if (process.env.NODE_ENV === "production") {
+        return fail("SERVER_ERROR", "Authentication service is not configured.", 500);
       }
+
+      const sessionToken = await createAdminSessionToken(cleanEmail);
+      if (!sessionToken) {
+        return fail("SERVER_ERROR", "Failed to initialize admin session.", 500);
+      }
+
+      const res = ok(
+        {
+          otpRequired: false,
+          message: "Dev login successful! Opening dashboard...",
+          email: cleanEmail,
+        },
+        200
+      );
+
+      res.cookies.set({
+        name: ADMIN_COOKIE_NAME,
+        value: sessionToken,
+        httpOnly: true,
+        secure: false,
+        sameSite: "lax",
+        path: "/",
+        maxAge: 60 * 60 * 24 * 7,
+      });
+
+      return res;
     }
 
-    // Set secure admin session cookie
-    const res = ok(
+    // Real Supabase Magic Link + 6-digit OTP send (fail closed on error, NO pre-verified cookie)
+    const authClient = createClient(supabaseUrl, supabaseAnonKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
+
+    const origin = request.nextUrl.origin;
+    const { error } = await authClient.auth.signInWithOtp({
+      email: cleanEmail,
+      options: {
+        emailRedirectTo: `${origin}/admin/auth/callback`,
+      },
+    });
+
+    if (error) {
+      console.error("[AdminAuth:OTP_ERROR]", error.message);
+      return fail(
+        "AUTH_FAILED",
+        "Could not send verification email right now. Please try again shortly.",
+        500
+      );
+    }
+
+    return ok(
       {
-        message: "Login successful! Opening dashboard...",
+        otpRequired: true,
+        message: "Verification link & 6-digit code sent to your email. Check your inbox to complete sign-in.",
         email: cleanEmail,
       },
       200
     );
-
-    res.cookies.set({
-      name: ADMIN_COOKIE_NAME,
-      value: cleanEmail,
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 60 * 24 * 7, // 7 days
-    });
-
-    return res;
-  } catch (err: any) {
+  } catch (err) {
     console.error("[AdminAuth:EXCEPTION]", err);
-    return fail("SERVER_ERROR", "Login process mein error aaya.", 500);
+    return fail("SERVER_ERROR", "Login request failed. Please try again.", 500);
   }
 }

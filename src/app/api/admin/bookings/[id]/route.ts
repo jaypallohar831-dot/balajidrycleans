@@ -81,7 +81,7 @@ export async function PATCH(
 
     if (updateErr) {
       console.error("[UpdateBooking:ERROR]", updateErr.message);
-      return fail("SERVER_ERROR", updateErr.message, 500);
+      return fail("SERVER_ERROR", "Failed to update booking.", 500);
     }
 
     // 3. Insert status history audit log if status changed

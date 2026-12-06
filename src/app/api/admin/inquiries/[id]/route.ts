@@ -46,7 +46,7 @@ export async function PATCH(
 
     if (error) {
       console.error("[UpdateInquiry:ERROR]", error.message);
-      return fail("SERVER_ERROR", error.message, 500);
+      return fail("SERVER_ERROR", "Failed to update inquiry.", 500);
     }
 
     return ok(data);

@@ -122,10 +122,10 @@ export function Process() {
                         prefersReduced
                           ? false
                           : {
-                              borderColor: "#E2E8F0",
-                              backgroundColor: "#FFFFFF",
-                              color: "#64748B",
-                            }
+                            borderColor: "#E2E8F0",
+                            backgroundColor: "#FFFFFF",
+                            color: "#64748B",
+                          }
                       }
                       whileInView={{
                         borderColor: "#38A8F5",
@@ -153,9 +153,9 @@ export function Process() {
                         prefersReduced
                           ? false
                           : {
-                              backgroundColor: "#F1F5F9",
-                              color: "#64748B",
-                            }
+                            backgroundColor: "#F1F5F9",
+                            color: "#64748B",
+                          }
                       }
                       whileInView={{
                         backgroundColor: "#EBF6FE",
@@ -242,10 +242,10 @@ export function Process() {
                         prefersReduced
                           ? false
                           : {
-                              borderColor: "#E2E8F0",
-                              backgroundColor: "#FFFFFF",
-                              color: "#64748B",
-                            }
+                            borderColor: "#E2E8F0",
+                            backgroundColor: "#FFFFFF",
+                            color: "#64748B",
+                          }
                       }
                       whileInView={{
                         borderColor: "#38A8F5",
@@ -274,9 +274,9 @@ export function Process() {
                           prefersReduced
                             ? false
                             : {
-                                backgroundColor: "#F1F5F9",
-                                color: "#64748B",
-                              }
+                              backgroundColor: "#F1F5F9",
+                              color: "#64748B",
+                            }
                         }
                         whileInView={{
                           backgroundColor: "#EBF6FE",

@@ -117,7 +117,7 @@ export async function POST(request: NextRequest) {
 
     if (error) {
       console.error("[AdminServices:INSERT_ERROR]", error.message);
-      return fail("SERVER_ERROR", error.message, 500);
+      return fail("SERVER_ERROR", "Failed to create new service.", 500);
     }
 
     return ok(data, 201);
@@ -179,7 +179,7 @@ export async function PATCH(request: NextRequest) {
 
     if (error) {
       console.error("[AdminServices:UPDATE_ERROR]", error.message);
-      return fail("SERVER_ERROR", error.message, 500);
+      return fail("SERVER_ERROR", "Failed to update service.", 500);
     }
 
     return ok(data);

@@ -100,10 +100,11 @@ export async function GET(request: NextRequest) {
       .from("bookings")
       .select("*", { count: "exact" });
 
-    // Filter by search query (name, phone, booking_code)
-    if (q) {
+    // Filter by search query (sanitized to prevent PostgREST filter injection)
+    const safeQ = q.replace(/[,()*%\\]/g, "").slice(0, 64);
+    if (safeQ) {
       query = query.or(
-        `name.ilike.%${q}%,phone.ilike.%${q}%,booking_code.ilike.%${q}%`
+        `name.ilike.%${safeQ}%,phone.ilike.%${safeQ}%,booking_code.ilike.%${safeQ}%`
       );
     }
 
@@ -112,11 +113,12 @@ export async function GET(request: NextRequest) {
       query = query.eq("status", status as any);
     }
 
-    // Filter by date range
-    if (dateFrom) {
+    // Filter by validated date range
+    const dateRe = /^\d{4}-\d{2}-\d{2}$/;
+    if (dateFrom && dateRe.test(dateFrom)) {
       query = query.gte("pickup_date", dateFrom);
     }
-    if (dateTo) {
+    if (dateTo && dateRe.test(dateTo)) {
       query = query.lte("pickup_date", dateTo);
     }
 
@@ -127,7 +129,7 @@ export async function GET(request: NextRequest) {
 
     if (error) {
       console.error("[AdminBookings:DB_ERROR]", error.message);
-      return fail("SERVER_ERROR", error.message, 500);
+      return fail("SERVER_ERROR", "Failed to retrieve bookings.", 500);
     }
 
     return ok({

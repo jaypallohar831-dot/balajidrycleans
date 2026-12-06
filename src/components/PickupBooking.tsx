@@ -432,11 +432,10 @@ export function PickupBooking() {
                       if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                     }}
                     onBlur={() => setTouched((prev) => ({ ...prev, name: true }))}
-                    className={`w-full h-10 sm:h-12 rounded-xl border bg-slate-50/60 px-3 sm:px-4 text-xs sm:text-base text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200 focus:bg-white focus:border-[#38A8F5] focus:ring-4 focus:ring-[#38A8F5]/15 ${
-                      touched.name && errors.name
+                    className={`w-full h-10 sm:h-12 rounded-xl border bg-slate-50/60 px-3 sm:px-4 text-xs sm:text-base text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200 focus:bg-white focus:border-[#38A8F5] focus:ring-4 focus:ring-[#38A8F5]/15 ${touched.name && errors.name
                         ? "border-red-400 ring-2 ring-red-100"
                         : "border-slate-200"
-                    }`}
+                      }`}
                   />
                   {touched.name && errors.name && (
                     <p className="text-xs font-semibold text-red-500 flex items-center gap-1 mt-0.5">
@@ -466,11 +465,10 @@ export function PickupBooking() {
                       if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
                     }}
                     onBlur={() => setTouched((prev) => ({ ...prev, phone: true }))}
-                    className={`w-full h-10 sm:h-12 rounded-xl border bg-slate-50/60 px-3 sm:px-4 text-xs sm:text-base text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200 focus:bg-white focus:border-[#38A8F5] focus:ring-4 focus:ring-[#38A8F5]/15 ${
-                      touched.phone && errors.phone
+                    className={`w-full h-10 sm:h-12 rounded-xl border bg-slate-50/60 px-3 sm:px-4 text-xs sm:text-base text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200 focus:bg-white focus:border-[#38A8F5] focus:ring-4 focus:ring-[#38A8F5]/15 ${touched.phone && errors.phone
                         ? "border-red-400 ring-2 ring-red-100"
                         : "border-slate-200"
-                    }`}
+                      }`}
                   />
                   {touched.phone && errors.phone && (
                     <p className="text-xs font-semibold text-red-500 flex items-center gap-1 mt-0.5">
@@ -534,11 +532,10 @@ export function PickupBooking() {
                       setErrors((prev) => ({ ...prev, pickupDate: undefined }));
                   }}
                   onBlur={() => setTouched((prev) => ({ ...prev, pickupDate: true }))}
-                  className={`w-full h-10 sm:h-12 rounded-xl border bg-slate-50/60 px-3 sm:px-4 text-xs sm:text-base text-slate-800 outline-none transition-all duration-200 focus:bg-white focus:border-[#38A8F5] focus:ring-4 focus:ring-[#38A8F5]/15 cursor-pointer ${
-                    touched.pickupDate && errors.pickupDate
+                  className={`w-full h-10 sm:h-12 rounded-xl border bg-slate-50/60 px-3 sm:px-4 text-xs sm:text-base text-slate-800 outline-none transition-all duration-200 focus:bg-white focus:border-[#38A8F5] focus:ring-4 focus:ring-[#38A8F5]/15 cursor-pointer ${touched.pickupDate && errors.pickupDate
                       ? "border-red-400 ring-2 ring-red-100"
                       : "border-slate-200"
-                  }`}
+                    }`}
                 />
                 {touched.pickupDate && errors.pickupDate && (
                   <p className="text-xs font-semibold text-red-500 flex items-center gap-1 mt-0.5">
@@ -563,19 +560,17 @@ export function PickupBooking() {
                         key={slot.id}
                         type="button"
                         onClick={() => setPickupSlot(slot.id)}
-                        className={`h-10 sm:h-12 px-1 rounded-xl flex flex-col items-center justify-center text-center transition-all duration-200 cursor-pointer border ${
-                          isSelected
+                        className={`h-10 sm:h-12 px-1 rounded-xl flex flex-col items-center justify-center text-center transition-all duration-200 cursor-pointer border ${isSelected
                             ? "bg-[#0B2540] text-white border-[#0B2540] shadow-xs scale-[1.02]"
                             : "bg-slate-50/60 text-slate-700 border-slate-200 hover:bg-slate-100"
-                        }`}
+                          }`}
                       >
                         <span className="text-[11px] sm:text-sm font-bold leading-none">
                           {slot.label}
                         </span>
                         <span
-                          className={`text-[9px] sm:text-[11px] mt-0.5 sm:mt-1 leading-none tracking-tight ${
-                            isSelected ? "text-slate-300" : "text-slate-500"
-                          }`}
+                          className={`text-[9px] sm:text-[11px] mt-0.5 sm:mt-1 leading-none tracking-tight ${isSelected ? "text-slate-300" : "text-slate-500"
+                            }`}
                         >
                           {slot.time}
                         </span>
@@ -606,11 +601,10 @@ export function PickupBooking() {
                       setErrors((prev) => ({ ...prev, address: undefined }));
                   }}
                   onBlur={() => setTouched((prev) => ({ ...prev, address: true }))}
-                  className={`w-full rounded-xl border bg-slate-50/60 p-2.5 sm:p-3.5 text-xs sm:text-base text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200 focus:bg-white focus:border-[#38A8F5] focus:ring-4 focus:ring-[#38A8F5]/15 resize-none ${
-                    touched.address && errors.address
+                  className={`w-full rounded-xl border bg-slate-50/60 p-2.5 sm:p-3.5 text-xs sm:text-base text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200 focus:bg-white focus:border-[#38A8F5] focus:ring-4 focus:ring-[#38A8F5]/15 resize-none ${touched.address && errors.address
                       ? "border-red-400 ring-2 ring-red-100"
                       : "border-slate-200"
-                  }`}
+                    }`}
                 />
                 {touched.address && errors.address && (
                   <p className="text-xs font-semibold text-red-500 flex items-center gap-1 mt-0.5">

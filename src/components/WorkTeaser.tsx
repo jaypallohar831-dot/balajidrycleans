@@ -73,9 +73,8 @@ export function WorkTeaser({
                 ? item.before_image
                 : item.after_image;
 
-            const descriptiveAlt = `${item.title} — ${
-              currentView === "before" ? "Before treatment" : "After dry cleaning"
-            } (${item.category}) at Balaji Dry Cleaners Bhilwara`;
+            const descriptiveAlt = `${item.title} — ${currentView === "before" ? "Before treatment" : "After dry cleaning"
+              } (${item.category}) at Balaji Dry Cleaners Bhilwara`;
 
             return (
               <div
@@ -107,11 +106,10 @@ export function WorkTeaser({
                             onClick={() =>
                               setActiveViews((p) => ({ ...p, [item.id]: "before" }))
                             }
-                            className={`px-2 py-0.5 rounded-full text-[9.5px] font-extrabold transition-all cursor-pointer ${
-                              currentView === "before"
+                            className={`px-2 py-0.5 rounded-full text-[9.5px] font-extrabold transition-all cursor-pointer ${currentView === "before"
                                 ? "bg-amber-700 text-white"
                                 : "text-slate-200 hover:text-white"
-                            }`}
+                              }`}
                           >
                             BEFORE
                           </button>
@@ -120,11 +118,10 @@ export function WorkTeaser({
                             onClick={() =>
                               setActiveViews((p) => ({ ...p, [item.id]: "after" }))
                             }
-                            className={`px-2 py-0.5 rounded-full text-[9.5px] font-extrabold transition-all cursor-pointer ${
-                              currentView === "after"
+                            className={`px-2 py-0.5 rounded-full text-[9.5px] font-extrabold transition-all cursor-pointer ${currentView === "after"
                                 ? "bg-emerald-700 text-white"
                                 : "text-slate-200 hover:text-white"
-                            }`}
+                              }`}
                           >
                             AFTER
                           </button>

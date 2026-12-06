@@ -93,9 +93,9 @@ export function Hero() {
               prefersReduced
                 ? false
                 : {
-                    x: [-60, 60, -60],
-                    y: [0, -10, 0],
-                  }
+                  x: [-60, 60, -60],
+                  y: [0, -10, 0],
+                }
             }
             transition={{
               duration: 22,
@@ -111,9 +111,9 @@ export function Hero() {
               prefersReduced
                 ? false
                 : {
-                    x: [80, -80, 80],
-                    y: [0, 12, 0],
-                  }
+                  x: [80, -80, 80],
+                  y: [0, 12, 0],
+                }
             }
             transition={{
               duration: 28,
@@ -129,8 +129,8 @@ export function Hero() {
               prefersReduced
                 ? false
                 : {
-                    x: [-30, 30, -30],
-                  }
+                  x: [-30, 30, -30],
+                }
             }
             transition={{
               duration: 18,
@@ -213,11 +213,11 @@ export function Hero() {
                       prefersReduced
                         ? false
                         : {
-                            y: [30, -260],
-                            x: [0, b.xWobble, -b.xWobble, 0],
-                            opacity: [0, 0.85, 0.85, 0],
-                            scale: [0.7, 1.05, 1],
-                          }
+                          y: [30, -260],
+                          x: [0, b.xWobble, -b.xWobble, 0],
+                          opacity: [0, 0.85, 0.85, 0],
+                          scale: [0.7, 1.05, 1],
+                        }
                     }
                     transition={{
                       duration: b.duration,
@@ -241,8 +241,8 @@ export function Hero() {
                   prefersReduced
                     ? undefined
                     : {
-                        rotate: [-2.2, 2.2, -2.2],
-                      }
+                      rotate: [-2.2, 2.2, -2.2],
+                    }
                 }
                 transition={{
                   rotate: {
@@ -272,9 +272,9 @@ export function Hero() {
                   prefersReduced
                     ? undefined
                     : {
-                        scale: [1, 1.06, 1],
-                        rotate: [0, 3, -3, 0],
-                      }
+                      scale: [1, 1.06, 1],
+                      rotate: [0, 3, -3, 0],
+                    }
                 }
                 transition={{
                   duration: 3.5,
