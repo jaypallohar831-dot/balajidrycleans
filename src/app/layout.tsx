@@ -15,7 +15,10 @@ const jakarta = localFont({
 });
 
 const baseUrl = siteConfig.url.replace(/\/$/, "");
-const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
+const rawGtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-W2TJGP88";
+const gtmId = /^GTM-[A-Z0-9]+$/i.test(rawGtmId) ? rawGtmId : null;
+const rawGaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
+const gaId = rawGaId && /^G-[A-Z0-9]+$/i.test(rawGaId) ? rawGaId : null;
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -119,7 +122,17 @@ export default function RootLayout({
       className={`${jakarta.variable} h-full antialiased scroll-smooth`}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col relative pt-20">
-        {gaId ? (
+        {gtmId ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-tag-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());${gaId ? ` gtag('config', '${gaId}');` : ""}`}
+            </Script>
+          </>
+        ) : gaId ? (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
